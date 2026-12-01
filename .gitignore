@@ -1,12 +1,10 @@
-# Dependencies
-node_modules/
-
-# Build output (GitHub Actions builds this automatically)
-dist/
+# Python
+.venv/
+__pycache__/
+*.py[cod]
 
 # Logs
 *.log
-npm-debug.log*
 
 # Editor / IDE
 .vscode/
@@ -15,7 +13,6 @@ npm-debug.log*
 .settings/
 *.suo
 *.ntvs*
-*.njsproj
 *.sln
 
 # OS

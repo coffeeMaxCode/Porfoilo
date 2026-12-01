@@ -1,0 +1,18 @@
+[
+  {
+    "category": "Frontend Technologies",
+    "items": ["JavaScript", "TypeScript", "Vue.js", "React", "HTML5", "CSS3", "jQuery", "WebSquare5", "Nexacro"]
+  },
+  {
+    "category": "Backend & Architecture",
+    "items": ["Java", "Spring Framework", "Spring Boot", "Node.js", "JSP", "RESTful API", "Batch Processing"]
+  },
+  {
+    "category": "Database & Infrastructure",
+    "items": ["Oracle", "MySQL", "JBoss", "Apache", "Linux", "DB Migration", "SQL Optimization"]
+  },
+  {
+    "category": "Management & Collaboration",
+    "items": ["Agile/Scrum", "WBS Management", "Stakeholder Alignment", "Git", "GitHub", "Jenkins", "DIMS Interface"]
+  }
+]

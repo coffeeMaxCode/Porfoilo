@@ -1,0 +1,8 @@
+[
+  { "label": "홈", "href": "#home" },
+  { "label": "소개", "href": "#about" },
+  { "label": "경력", "href": "#work" },
+  { "label": "스킬", "href": "#skills" },
+  { "label": "학력·자격", "href": "#credentials" },
+  { "label": "연락처", "href": "#contact" }
+]

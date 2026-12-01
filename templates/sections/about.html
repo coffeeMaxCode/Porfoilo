@@ -1,0 +1,47 @@
+<section id="about" class="section tab-panel" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+  <div class="container">
+    <header class="section-head" data-section="#profile" data-reveal>
+      <p class="eyebrow">01 / PROFILE</p>
+      <h2>전문성 요약</h2>
+      <p class="section-lead">Professional Summary</p>
+    </header>
+
+    <div class="summary-grid">
+      {% for item in summary %}
+      <article class="summary-card" data-reveal>
+        <span class="summary-metric">{{ item.metric }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <header class="section-head sub-head" data-section="#competencies" data-reveal>
+      <p class="eyebrow">CORE COMPETENCIES</p>
+      <h2>개발 및 매니지먼트 핵심 역량</h2>
+    </header>
+
+    <div class="competency-grid">
+      {% for item in competencies %}
+      <article class="panel competency" data-reveal>
+        <h3>{{ item.area }}</h3>
+        <ul>
+          {% for detail in item['items'] %}<li>{{ detail }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="timeline" data-reveal>
+      {% for company in companies %}
+      <div class="timeline-item">
+        <div class="timeline-mark" aria-hidden="true"></div>
+        <div>
+          <p class="timeline-name">{{ company.name }}</p>
+          <p class="timeline-period">{{ company.period }} · {{ company.position }} · {{ company.employment }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

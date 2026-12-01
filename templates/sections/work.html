@@ -1,0 +1,75 @@
+{% set category_labels = {'manage': '리더십', 'front-end': '프론트엔드', 'back-end': '백엔드'} %}
+
+<section id="work" class="section section-alt tab-panel" role="tabpanel" aria-labelledby="tab-work" tabindex="0" hidden>
+  <div class="container">
+    <header class="section-head" data-section="#work" data-reveal>
+      <p class="eyebrow">02 / WORK</p>
+      <h2>경력 사항 및 프로젝트별 성과</h2>
+      <p class="section-lead">Work Experience &amp; Project Achievements</p>
+    </header>
+
+    <div class="filters" id="filters" role="group" aria-label="프로젝트 필터" data-reveal>
+      {% for filter in filters %}
+      {% set count = counts[filter.value] %}
+      <button
+        type="button"
+        class="filter-btn{% if loop.first %} is-active{% endif %}"
+        data-filter="{{ filter.value }}"
+        aria-pressed="{{ 'true' if loop.first else 'false' }}"
+      >
+        {{ filter.label }} <span>{{ count }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div id="projectGrid">
+      {% for company in companies %}
+      <div class="company-block" data-reveal>
+        <header class="company-head">
+          <h3>{{ company.name }}</h3>
+          <p>{{ company.period }} · {{ company.position }} · {{ company.employment }}</p>
+        </header>
+
+        <div class="project-grid">
+          {% for project in projects if project.company == company.name %}
+          <article class="project-card" data-categories="{{ project.categories|join(' ') }}">
+            <div class="project-body">
+              <span class="project-index">PROJECT {{ '%02d'|format(loop.index) }}</span>
+              <h4>{{ project.title }}</h4>
+              <p class="project-period">{{ project.period }}</p>
+              <p class="project-role">{{ project.role }}</p>
+              {% if project.client %}<p class="project-client">고객사 / 수주사 · {{ project.client }}</p>{% endif %}
+
+              <div class="spec-label"><span>STACK</span><span>{{ '%02d'|format(project.stack|length) }}</span></div>
+              <ul class="tag-list stack-list">
+                {% for tech in project.stack %}<li class="stack-tag">{{ tech }}</li>{% endfor %}
+              </ul>
+
+              <div class="spec-label"><span>ACHIEVEMENTS</span><span>{{ '%02d'|format(project.achievements|length) }}</span></div>
+              <ul class="achievement-list">
+                {% for achievement in project.achievements %}
+                <li>
+                  <strong>{{ achievement.title }}</strong>
+                  <span>{{ achievement.text }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+
+              {% if project.note %}<p class="project-note">{{ project.note }}</p>{% endif %}
+
+              <div class="spec-label"><span>CATEGORIES</span></div>
+              <ul class="tag-list">
+                {% for category in project.categories %}
+                <li class="tag tag-{{ category }}">{{ category_labels[category] }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="empty-state" id="emptyState" hidden>해당 카테고리의 프로젝트가 없습니다.</p>
+  </div>
+</section>

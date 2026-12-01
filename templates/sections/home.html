@@ -1,0 +1,47 @@
+<section id="home" class="hero tab-panel" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy" data-reveal>
+      <p class="eyebrow">{{ profile.eyebrow }}</p>
+      <h1 class="hero-title">
+        안녕하세요,<br />
+        <span class="gradient-text">{{ profile.name_ko }}</span>입니다.
+      </h1>
+      <p class="hero-role">{{ profile.role }}</p>
+      <p class="hero-intro">{{ profile.intro }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">경력 보기</a>
+        <a class="btn btn-ghost" href="#contact">연락하기</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal>
+      <div class="hero-photo">
+        <img src="{{ url_for('static', path='img/profile.jpg') }}" alt="{{ profile.name }}" />
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal-file">profile.json</span>
+          <span class="terminal-mode">RO</span>
+        </div>
+        <pre class="terminal-code"><code><span class="tk">name</span>: <span class="ts">"{{ profile.name }}"</span>
+<span class="tk">role</span>: <span class="ts">"{{ profile.role }}"</span>
+<span class="tk">exp</span>: <span class="tn">{{ profile.years }}</span>
+<span class="tk">status</span>: <span class="tb">true</span></code></pre>
+      </div>
+
+      <div class="hero-chip">
+        <span class="chip-dot"></span>
+        Tech Lead · PM / PL
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero-stats">
+    <div><strong>{{ profile.years }}</strong><span>실무 경력</span></div>
+    <div><strong>{{ projects|length }}</strong><span>수행 프로젝트</span></div>
+    <div><strong>{{ companies|length }}</strong><span>근무 기업</span></div>
+  </div>
+</section>

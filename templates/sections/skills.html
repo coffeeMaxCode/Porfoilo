@@ -1,0 +1,20 @@
+<section id="skills" class="section tab-panel" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+  <div class="container">
+    <header class="section-head" data-section="#skills" data-reveal>
+      <p class="eyebrow">03 / SKILLS</p>
+      <h2>기술 스택</h2>
+      <p class="section-lead">Technical &amp; Tool Skills</p>
+    </header>
+
+    <div class="stack-grid">
+      {% for group in stacks %}
+      <article class="panel stack-panel" data-reveal>
+        <h3>{{ group.category }}</h3>
+        <ul class="chip-list">
+          {% for item in group['items'] %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

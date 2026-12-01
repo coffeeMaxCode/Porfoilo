@@ -1,0 +1,244 @@
+{
+  "filters": [
+    { "label": "전체", "value": "*" },
+    { "label": "리더십", "value": "manage" },
+    { "label": "프론트엔드", "value": "front-end" },
+    { "label": "백엔드", "value": "back-end" }
+  ],
+  "projects": [
+    {
+      "title": "삼성전자 지원WP 현대화 프로젝트",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2026-04-06 ~ 현재 (진행 중)",
+      "role": "PL (Project Leader) / 포탈 파트 리드 (과장)",
+      "stack": ["Vue.js", "Java", "HTML/CSS", "JavaScript", "REST API"],
+      "achievements": [
+        {
+          "title": "대형 조직 포탈 파트 리더십 (총무부문 리딩)",
+          "text": "55명 규모 전체 프로젝트 중 총무부문 리딩을 총괄 담당(12명 규모 애자일 개발팀 PL 역할 동시 수행), 임직원 안내 파트(임직원공지, QnA, 업무SMS, 업무담당자, 사내전화번호) 아키텍처 및 상세 시스템 설계 완수."
+        },
+        {
+          "title": "데이터 이관 가버넌스 수립",
+          "text": "레거시 데이터 마이그레이션 계획 수립 및 검증 프로세스 구축으로 데이터 정합성 100% 달성."
+        },
+        {
+          "title": "대용량 트래픽 최적화 리드",
+          "text": "3만 명 이상 상시 사용자 환경에서 비동기 로딩 기술 적용을 리드하여 화면 응답 시간 0.5초 이내 달성."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "IDIX 크로스 브라우징 적용 및 DB 업그레이드 (삼성전자 제안관리 시스템 고도화)",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2025-11-03 ~ 2026-04-03",
+      "role": "PM (Project Manager) / 과장 (5인 개발팀 총괄: PM, FE, BE, AA, Publisher)",
+      "stack": ["Java", "JSP", "JBoss", "Oracle", "Git", "Jenkins", "JavaScript", "HTML/CSS"],
+      "achievements": [
+        {
+          "title": "5인 애자일 개발팀 총괄 매니지먼트",
+          "text": "PM으로서 WBS 수립, 산출물 관리, 대고객 요구사항 조율 및 리스크 관리 전반을 총괄하여 100% 목표 기한 내 적기 오픈 달성."
+        },
+        {
+          "title": "엔지니어링 표준화 (개발 공수 15% 단축)",
+          "text": "공통 첨부파일 라이브러리 개발을 리드하여 20여 개 신규 화면 구현 공수 15% 단축 및 중복 코드 20% 감소."
+        },
+        {
+          "title": "무장애 Cut-over 이관 제어",
+          "text": "Oracle DB 고도화 및 JBoss, 자바 버전업 시 SQL 정합성 전수 검증을 총괄하여 100만 건 데이터 전환 오류율 0% 달성."
+        },
+        {
+          "title": "WAS 최적화",
+          "text": "JBoss 및 자바 버전업과 GC 최적화를 지휘하여 세션 처리 속도 20% 향상 달성."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "26년 People in 360 시스템 유지 보수 및 개발",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2026-02-01 ~ 2026-10-31",
+      "role": "PL (Project Leader) 및 개발 리드 (과장)",
+      "stack": ["Vue.js", "Java", "Spring Boot", "Oracle"],
+      "achievements": [
+        {
+          "title": "SLA 품질 제어",
+          "text": "연간 유지보수 서비스 수준(SLA) 관리로 무장애 서비스 가동률 99.9% 달성."
+        },
+        {
+          "title": "현업 요구사항 적기 딜리버리",
+          "text": "현업 이슈 및 신규 요구사항 50여 건을 성공적으로 반영하여 시스템 만족도 평가 92점 달성."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "25년 People in 360 시스템 유지 보수 및 개발",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2025-02-01 ~ 2026-01-31",
+      "role": "PL 및 웹 개발 (과장)",
+      "stack": ["Vue.js", "Java", "JavaScript", "Spring Boot", "Oracle"],
+      "achievements": [
+        {
+          "title": "시스템 가동률 확보",
+          "text": "People in 360 시스템 상시 운영 및 신규 요구사항 적기 반영을 통해 무장애 서비스 가동률 99.9% 유지."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "24년 Digital HR 플랫폼 구축 (3차) Portal 파트",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2024-06-10 ~ 2025-01-31",
+      "role": "PL / Frontend & Backend 개발 / 과장",
+      "stack": ["Vue.js", "TypeScript", "Java", "HTML/CSS", "REST API"],
+      "achievements": [
+        {
+          "title": "프론트엔드 컴포넌트 표준화 리드",
+          "text": "Vue.js/TypeScript 기반 공통 컴포넌트 라이브러리 구축을 주도하여 컴포넌트 재사용률 45% 증대 및 프론트엔드 개발 생산성 향상."
+        },
+        {
+          "title": "사용자 경험(UX) 개선",
+          "text": "HR 핵심 서비스 진입 동선을 단순화(5단계 → 2단계)하여 임직원 메뉴 클릭 수 60% 감소."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "People in 360 시스템 운영 및 유지보수",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2024-02-01 ~ 2024-12-31",
+      "role": "PL (Project Leader) / 과장",
+      "stack": ["Vue.js", "Java", "Oracle"],
+      "achievements": [
+        {
+          "title": "운영 안정성 제어",
+          "text": "12명 규모 애자일 팀 PL로서 실시간 이슈 응대 및 정기 시스템 점검을 총괄하여 1년간 중대 장애 발생 건수 0건 달성."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "DS Digital HR 플랫폼 구축 1차 (삼성전자 인사포탈 OneHr)",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2022-10-01 ~ 2023-06-04",
+      "role": "PL (Project Leader) / 대리~과장",
+      "stack": ["Vue.js", "JavaScript", "TypeScript", "Java", "DIMS Interface", "HTML/CSS"],
+      "achievements": [
+        {
+          "title": "대형 통합 아키텍처 리드",
+          "text": "삼성전자 DS부문 임직원 7.5만 명 및 협력사 인원 포함 약 12만 명 대상 iFrame 연동 기반 OneHr 인사 포탈 통합 구축을 성공적으로 총괄."
+        },
+        {
+          "title": "초기 로딩 속도 대폭 개선",
+          "text": "lazyLoading 비동기 처리 적용을 지휘하여 초기 로딩 시간을 6.2초에서 1.5초로 대폭 단축."
+        },
+        {
+          "title": "위기 관리 알림 체계 구축",
+          "text": "비상 상황 시 시간당 5만 건 발송 가능한 SMS/이메일 연동 시스템 구축을 총괄하여 전송 성공률 99.9% 확보."
+        }
+      ],
+      "categories": ["front-end", "back-end"]
+    },
+    {
+      "title": "고려해운 첨부모듈 개발",
+      "company": "주식회사 메타넷글로벌",
+      "period": "2022-08-01 ~ 2022-10-05",
+      "role": "개발 리드 / 대리",
+      "stack": ["JSP", "Java", "HTML/CSS"],
+      "achievements": [
+        {
+          "title": "전사 공통 모듈 구축",
+          "text": "JSP/Java 기반 대용량 파일 처리 공통 모듈을 전사 시스템에 일괄 적용하여 전사 시스템 파일 처리 안정성 확보."
+        }
+      ],
+      "categories": ["front-end", "back-end"]
+    },
+    {
+      "title": "KTC 지능형 시험인증 플랫폼 구축 2차 프로젝트",
+      "company": "엠투엠글로벌(주)",
+      "period": "2021-05-07 ~ 2022-06-30",
+      "role": "파트 리드 & 개발 (주임)",
+      "client": "KTC 한국기계전기전자시험연구원 / 삼성SDS",
+      "stack": ["WebSquare5", "SDP", "Vue.js", "Java", "Oracle"],
+      "achievements": [
+        {
+          "title": "형식승인 파트 단독 개발 (100% 전담)",
+          "text": "안전인증(기술문서 파트 전체) 개발 및 형식승인 파트 전체를 혼자 단독으로 전담 개발하여 대민 시험인증 접수 처리 속도 25% 향상."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "KTC 지능형 시험인증 플랫폼 설계 1차 프로젝트",
+      "company": "엠투엠글로벌(주)",
+      "period": "2020-11-23 ~ 2021-05-07",
+      "role": "PMO (Project Management Office) / 설계 주임",
+      "client": "KTC / 삼성SDS",
+      "stack": ["PMO Governance", "System Design"],
+      "achievements": [
+        {
+          "title": "PMO 산출물 및 설계 관리",
+          "text": "PMO 설계 주도로 고객포털 및 CS/QnA 프로세스 산출물 관리를 리드하여 감리 검수 100% 적기 승인 및 설계 결함률 0% 달성."
+        }
+      ],
+      "categories": ["manage"]
+    },
+    {
+      "title": "빌리콘 멀티몰 구축 프로젝트",
+      "company": "엠투엠글로벌(주)",
+      "period": "2020-07-31 ~ 2020-10-21",
+      "role": "모듈 연동 개발 (사원)",
+      "stack": ["Java", "JSP", "KCP 연동"],
+      "achievements": [
+        {
+          "title": "결제 안정성 제어",
+          "text": "KCP 카드 결제 및 SMTP 알림 서비스를 구축하여 월 1만 건 결제 트래픽 처리 시 결제 성공률 99.8% 확보."
+        }
+      ],
+      "categories": ["front-end", "back-end"]
+    },
+    {
+      "title": "엠투엠글로벌 근태관리 시스템 개발 프로젝트",
+      "company": "엠투엠글로벌(주)",
+      "period": "2020-05-01 ~ 2020-07-30",
+      "role": "프로젝트 리드 & 개발 (사원)",
+      "stack": ["Vue.js", "Java"],
+      "achievements": [
+        {
+          "title": "사내 시스템 구축",
+          "text": "Vue.js 기반 근태/휴가 승인 프로세스 자동화로 결재 소요 시간 50% 이상 단축."
+        }
+      ],
+      "categories": ["manage", "front-end", "back-end"]
+    },
+    {
+      "title": "농협몰 고도화 개발 프로젝트",
+      "company": "엠투엠글로벌(주)",
+      "period": "2020-01-01 ~ 2020-04-30",
+      "role": "Frontend 개발 / 데이터 마이그레이션 / QA (사원)",
+      "stack": ["Nexacro", "JavaScript"],
+      "achievements": [
+        {
+          "title": "품질 검증 수행",
+          "text": "마이그레이션 QA 프로세스를 완수하여 메인 로딩 속도 20% 개선 및 오픈 후 중대 결함 0건 달성."
+        }
+      ],
+      "categories": ["front-end"]
+    },
+    {
+      "title": "주문배달 시스템 등 솔루션 개발",
+      "company": "엠투엠글로벌(주)",
+      "period": "2019-12-01 ~ 2020-01-31",
+      "role": "개발 (사원)",
+      "stack": ["JavaScript", "KCP Interface"],
+      "achievements": [
+        {
+          "title": "결제 화면 개발",
+          "text": "전자결제 솔루션 이탈률 분석 및 UX 조정을 통해 결제 이탈률 15% 감소."
+        }
+      ],
+      "categories": ["front-end", "back-end"]
+    }
+  ]
+}

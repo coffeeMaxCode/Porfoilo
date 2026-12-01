@@ -1,0 +1,27 @@
+{
+  "certificates": [
+    {
+      "name": "직업능력개발훈련교사 3급",
+      "org": "고용노동부",
+      "note": "팀원 기술 역량 개발 및 멘토링 활용"
+    },
+    {
+      "name": "인사·조직 3급 / 회계 3급 / 재무 3급",
+      "org": "",
+      "note": "조직 관리 및 프로젝트 리소스 관리 활용"
+    }
+  ],
+  "training": [
+    {
+      "name": "웹스퀘어5(WebSquare5) 정식 교육 수료",
+      "org": "웹스퀘어 본사",
+      "note": "정식 수료"
+    }
+  ],
+  "languages": [
+    {
+      "name": "영어",
+      "level": "Business Level (OIC / 오픽 IH)"
+    }
+  ]
+}
