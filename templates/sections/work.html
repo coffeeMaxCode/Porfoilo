@@ -34,18 +34,17 @@
           {% for project in projects if project.company == company.name %}
           <article class="project-card" data-categories="{{ project.categories|join(' ') }}">
             <div class="project-body">
-              <span class="project-index">PROJECT {{ '%02d'|format(loop.index) }}</span>
               <h4>{{ project.title }}</h4>
               <p class="project-period">{{ project.period }}</p>
               <p class="project-role">{{ project.role }}</p>
               {% if project.client %}<p class="project-client">고객사 / 수주사 · {{ project.client }}</p>{% endif %}
 
-              <div class="spec-label"><span>STACK</span><span>{{ '%02d'|format(project.stack|length) }}</span></div>
+              <div class="spec-label"><span>STACK</span></div>
               <ul class="tag-list stack-list">
                 {% for tech in project.stack %}<li class="stack-tag">{{ tech }}</li>{% endfor %}
               </ul>
 
-              <div class="spec-label"><span>ACHIEVEMENTS</span><span>{{ '%02d'|format(project.achievements|length) }}</span></div>
+              <div class="spec-label"><span>ACHIEVEMENTS</span></div>
               <ul class="achievement-list">
                 {% for achievement in project.achievements %}
                 <li>
@@ -57,12 +56,14 @@
 
               {% if project.note %}<p class="project-note">{{ project.note }}</p>{% endif %}
 
-              <div class="spec-label"><span>CATEGORIES</span></div>
-              <ul class="tag-list">
-                {% for category in project.categories %}
-                <li class="tag tag-{{ category }}">{{ category_labels[category] }}</li>
-                {% endfor %}
-              </ul>
+              <div class="category-block">
+                <div class="spec-label"><span>CATEGORIES</span></div>
+                <ul class="tag-list category-list">
+                  {% for category in project.categories %}
+                  <li class="tag tag-{{ category }}">{{ category_labels[category] }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
             </div>
           </article>
           {% endfor %}

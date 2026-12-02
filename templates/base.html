@@ -41,7 +41,7 @@
             aria-selected="{{ 'true' if loop.first else 'false' }}"
             tabindex="{{ '0' if loop.first else '-1' }}"
           >
-            {{ item.label }}<kbd>{{ loop.index }}</kbd>
+            {{ item.label }}
           </button>
           {% endfor %}
         </div>
@@ -63,9 +63,9 @@
       </div>
 
       <div class="status-line" aria-hidden="true">
-        <span><i class="status-dot"></i> SYSTEM ONLINE</span>
-        <span>SEOUL, KR · <span id="themeStatus">LIGHT</span> MODE</span>
-        <span>1–6 TABS · ← → NAV</span>
+        <span><i class="status-dot"></i> SYSTEM READY</span>
+        <span>SUWON, KR · <span id="themeStatus">LIGHT</span> MODE</span>
+        <span>← → NAV</span>
       </div>
     </header>
 

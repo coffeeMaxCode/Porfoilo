@@ -155,7 +155,7 @@
       "categories": ["front-end", "back-end"]
     },
     {
-      "title": "KTC 지능형 시험인증 플랫폼 구축 2차 프로젝트",
+      "title": "KTC 지능형 시험인증 플랫폼 2차 프로젝트(구축)",
       "company": "엠투엠글로벌(주)",
       "period": "2021-05-07 ~ 2022-06-30",
       "role": "파트 리드 & 개발 (주임)",
@@ -170,7 +170,7 @@
       "categories": ["manage", "front-end", "back-end"]
     },
     {
-      "title": "KTC 지능형 시험인증 플랫폼 설계 1차 프로젝트",
+      "title": "KTC 지능형 시험인증 플랫폼 1차 프로젝트(설계)",
       "company": "엠투엠글로벌(주)",
       "period": "2020-11-23 ~ 2021-05-07",
       "role": "PMO (Project Management Office) / 설계 주임",
@@ -217,7 +217,7 @@
       "company": "엠투엠글로벌(주)",
       "period": "2020-01-01 ~ 2020-04-30",
       "role": "Frontend 개발 / 데이터 마이그레이션 / QA (사원)",
-      "stack": ["Nexacro", "JavaScript"],
+      "stack": ["Nexacro", "JavaScript", "Java"],
       "achievements": [
         {
           "title": "품질 검증 수행",
@@ -231,7 +231,7 @@
       "company": "엠투엠글로벌(주)",
       "period": "2019-12-01 ~ 2020-01-31",
       "role": "개발 (사원)",
-      "stack": ["JavaScript", "KCP Interface"],
+      "stack": ["JavaScript", "KCP Interface", "Java"],
       "achievements": [
         {
           "title": "결제 화면 개발",

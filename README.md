@@ -17,6 +17,16 @@ python app.py
 
 → <http://127.0.0.1:8000>
 
+설치 후에는 `python app.py` 대신 `start`로도 실행할 수 있습니다. `start`는 `python app.py`를 실행합니다.
+
+```powershell
+start.cmd   # Windows CMD / PowerShell
+.\start.ps1 # PowerShell
+start       # macOS / Linux
+```
+
+Windows 기본 `start` 명령과 충돌할 수 있으므로 `start.cmd`, `start.bat`, `.\start.ps1` 형태를 사용하세요. `start.bat`도 `start.cmd`를 호출합니다.
+
 ## 구조
 
 ```
