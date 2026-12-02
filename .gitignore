@@ -3,6 +3,9 @@
 __pycache__/
 *.py[cod]
 
+# Static build output
+dist/
+
 # Logs
 *.log
 

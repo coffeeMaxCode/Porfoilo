@@ -57,6 +57,54 @@ static/img/               # 프로필/파비콘 이미지
 | `GET /api/projects?category=manage` | 프로젝트 JSON (`*`, `manage`, `front-end`, `back-end`) |
 | `GET /health` | 상태 확인 |
 
+## 정적 빌드 / Cloudflare Pages 배포
+
+FastAPI는 로컬 미리보기용으로 유지하고, 배포용 HTML은 `dist/`에 정적으로 생성합니다.
+
+```bash
+python scripts/build_static.py
+python -m http.server 8000 --directory dist
+```
+
+→ <http://127.0.0.1:8000>
+
+`dist/`는 Git에 커밋하지 않습니다.
+
+### Cloudflare Pages 준비
+
+1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Direct Upload
+2. 프로젝트 이름을 `porfoilo`로 생성
+3. My Profile → API Tokens에서 `Cloudflare Pages: Edit` 권한 토큰 생성
+4. GitHub 저장소 → Settings → Secrets and variables → Actions에 추가
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+
+`main` 브랜치에 push하면 `.github/workflows/deploy-cloudflare-pages.yml`이 `dist/`를 빌드해 Cloudflare Pages에 배포합니다. 프로젝트 이름을 다르게 만들었다면 워크플로의 `--project-name` 값을 맞춰 주세요.
+
+### 모바일 Termux에서 작업하는 경우
+
+폰에서는 **빌드/배포 도구를 설치할 필요가 없습니다.** GitHub Actions가 대신 빌드합니다.
+
+```bash
+cd ~/Porfoilo
+git pull
+# 내용 수정
+git add -A
+git commit -m "Update content"
+git push
+```
+
+`push` 후 GitHub Actions가 `dist/`를 만들고 Cloudflare Pages에 배포합니다. 배포 진행 상황은 GitHub 저장소의 **Actions** 탭에서 확인할 수 있습니다.
+
+폰에서 배포 전 화면을 미리 보고 싶으면:
+
+```bash
+python scripts/build_static.py
+python -m http.server 8000 --directory dist
+```
+
+→ <http://127.0.0.1:8000>
+
 ## 내용 수정
 
 - 프로젝트/필터: `data/portfolio.json` (`company` 값으로 기업별 그룹화)
