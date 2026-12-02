@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+PROJECT="${CLOUDFLARE_PAGES_PROJECT:-porfoilo}"
+BRANCH="${CLOUDFLARE_PAGES_BRANCH:-main}"
+
+if [[ -f ".venv/bin/activate" ]]; then
+  # Termux / Linux virtual environment
+  # shellcheck disable=SC1091
+  source ".venv/bin/activate"
+fi
+
+if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  echo "CLOUDFLARE_API_TOKEN is not set." >&2
+  echo "Run: export CLOUDFLARE_API_TOKEN=..." >&2
+  exit 1
+fi
+
+if [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
+  echo "CLOUDFLARE_ACCOUNT_ID is not set." >&2
+  echo "Run: export CLOUDFLARE_ACCOUNT_ID=..." >&2
+  exit 1
+fi
+
+echo "Building static site..."
+python scripts/build_static.py
+
+echo "Deploying dist/ to Cloudflare Pages (project: ${PROJECT}, branch: ${BRANCH})..."
+if command -v wrangler >/dev/null 2>&1; then
+  wrangler pages deploy dist \
+    --project-name="${PROJECT}" \
+    --branch="${BRANCH}" \
+    --commit-dirty=true
+else
+  npx --yes wrangler@latest pages deploy dist \
+    --project-name="${PROJECT}" \
+    --branch="${BRANCH}" \
+    --commit-dirty=true
+fi

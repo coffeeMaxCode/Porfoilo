@@ -1,0 +1,6 @@
+* text=auto
+
+# Keep shell scripts LF-only so they run in Termux/Linux after checkout.
+deploy text eol=lf
+start text eol=lf
+*.sh text eol=lf

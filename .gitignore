@@ -6,6 +6,9 @@ __pycache__/
 # Static build output
 dist/
 
+# Wrangler cache
+.wrangler/
+
 # Logs
 *.log
 

@@ -72,41 +72,73 @@ python -m http.server 8000 --directory dist
 
 `dist/`는 Git에 커밋하지 않습니다.
 
-### Cloudflare Pages 준비
+### Cloudflare Pages 준비 (최초 1회)
 
-1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Direct Upload
-2. 프로젝트 이름을 `porfoilo`로 생성
-3. My Profile → API Tokens에서 `Cloudflare Pages: Edit` 권한 토큰 생성
-4. GitHub 저장소 → Settings → Secrets and variables → Actions에 추가
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
+Termux에 Wrangler를 설치합니다.
 
-`main` 브랜치에 push하면 `.github/workflows/deploy-cloudflare-pages.yml`이 `dist/`를 빌드해 Cloudflare Pages에 배포합니다. 프로젝트 이름을 다르게 만들었다면 워크플로의 `--project-name` 값을 맞춰 주세요.
+```bash
+pkg install nodejs-lts
+npm install -g wrangler
+```
 
-### 모바일 Termux에서 빌드하고 외부 접속하는 경우
+Cloudflare Dashboard → My Profile → API Tokens에서 토큰을 생성합니다.
 
-현재처럼 Termux에서 빌드하는 방식은 그대로 유지할 수 있습니다. 다만 **외부 공개 접속만 Cloudflare Pages로 분리**하는 것이 핵심입니다.
+- 권한: **Account → Cloudflare Pages → Edit**
+- Account ID는 Cloudflare Dashboard의 **Workers & Pages** 화면 또는 URL에서 확인
 
-- Termux: 소스 수정, 로컬 미리보기, `git push`
-- GitHub Actions: `dist/` 정적 빌드
-- Cloudflare Pages: 외부 사용자에게 CDN으로 제공
-- Termux 서버: 외부 공개용으로 계속 켜 둘 필요 없음
+토큰과 계정 ID를 환경 변수로 지정합니다. `~/.bashrc`에 넣으면 Termux를 다시 열어도 유지됩니다.
+
+```bash
+export CLOUDFLARE_API_TOKEN="발급한_토큰"
+export CLOUDFLARE_ACCOUNT_ID="계정_ID"
+```
+
+Termux를 다시 열어도 유지하려면:
+
+```bash
+echo 'export CLOUDFLARE_API_TOKEN="발급한_토큰"' >> ~/.bashrc
+echo 'export CLOUDFLARE_ACCOUNT_ID="계정_ID"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+프로젝트를 한 번만 생성합니다. 이미 `porfoilo` 프로젝트가 있으면 이 단계는 건너뜁니다.
+
+```bash
+wrangler pages project create porfoilo --production-branch=main
+```
+
+토큰은 저장소에 커밋하지 마세요.
+
+### 배포
 
 ```bash
 cd ~/Porfoilo
-git pull
-
-# 폰에서 먼저 빌드/미리보기
+source .venv/bin/activate
 python scripts/build_static.py
-python -m http.server 8000 --bind 0.0.0.0 --directory dist
-
-# 확인 후 배포
-git add -A
-git commit -m "Update content"
-git push
+wrangler pages deploy dist --project-name=porfoilo --branch=main
 ```
 
-`push` 후 GitHub Actions가 `dist/`를 만들고 Cloudflare Pages에 배포합니다. 배포 진행 상황은 GitHub 저장소의 **Actions** 탭에서 확인할 수 있습니다.
+또는 `deploy` 스크립트로 빌드와 업로드를 한 번에 실행할 수 있습니다.
+
+```bash
+./deploy
+```
+
+`deploy`는 `dist/`를 새로 빌드한 뒤 Cloudflare Pages에 업로드합니다.
+
+배포 주소는 보통 `https://porfoilo.pages.dev`입니다. 프로젝트 이름이 다르면:
+
+```bash
+CLOUDFLARE_PAGES_PROJECT=my-project ./deploy
+```
+
+### 모바일 Termux에서 빌드하고 외부 접속하는 경우
+
+- Termux: 소스 수정, `python scripts/build_static.py`, `./deploy`
+- Cloudflare Pages: 외부 사용자에게 CDN으로 제공
+- Termux의 FastAPI/uvicorn 서버: 외부 공개용으로 계속 켜 둘 필요 없음
+
+GitHub Actions는 사용하지 않습니다. 폰에서 직접 업로드합니다.
 
 ## 내용 수정
 
