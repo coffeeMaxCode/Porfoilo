@@ -74,19 +74,14 @@ python -m http.server 8000 --directory dist
 
 ### Cloudflare Pages 준비 (최초 1회)
 
-Termux에 Wrangler를 설치합니다.
-
-```bash
-pkg install nodejs-lts
-npm install -g wrangler
-```
+Node.js나 Wrangler는 필요하지 않습니다. Termux의 Python과 Cloudflare API만 사용합니다.
 
 Cloudflare Dashboard → My Profile → API Tokens에서 토큰을 생성합니다.
 
 - 권한: **Account → Cloudflare Pages → Edit**
 - Account ID는 Cloudflare Dashboard의 **Workers & Pages** 화면 또는 URL에서 확인
 
-토큰과 계정 ID를 환경 변수로 지정합니다. `~/.bashrc`에 넣으면 Termux를 다시 열어도 유지됩니다.
+토큰과 계정 ID를 환경 변수로 지정합니다.
 
 ```bash
 export CLOUDFLARE_API_TOKEN="발급한_토큰"
@@ -101,11 +96,7 @@ echo 'export CLOUDFLARE_ACCOUNT_ID="계정_ID"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-프로젝트를 한 번만 생성합니다. 이미 `porfoilo` 프로젝트가 있으면 이 단계는 건너뜁니다.
-
-```bash
-wrangler pages project create porfoilo --production-branch=main
-```
+프로젝트는 `deploy` 실행 시 자동으로 생성됩니다. 이미 `porfoilo` 프로젝트가 있으면 그대로 사용하고, production branch도 `main`으로 맞춥니다.
 
 토큰은 저장소에 커밋하지 마세요.
 
@@ -114,22 +105,33 @@ wrangler pages project create porfoilo --production-branch=main
 ```bash
 cd ~/Porfoilo
 source .venv/bin/activate
-python scripts/build_static.py
-wrangler pages deploy dist --project-name=porfoilo --branch=main
-```
-
-또는 `deploy` 스크립트로 빌드와 업로드를 한 번에 실행할 수 있습니다.
-
-```bash
 ./deploy
 ```
 
-`deploy`는 `dist/`를 새로 빌드한 뒤 Cloudflare Pages에 업로드합니다.
+`deploy` 스크립트가 자동으로:
 
-배포 주소는 보통 `https://porfoilo.pages.dev`입니다. 프로젝트 이름이 다르면:
+1. `python scripts/build_static.py` 실행
+2. `python scripts/deploy_pages.py`로 Cloudflare Pages Direct Upload API 호출
+
+을 처리합니다. BLAKE3 해시도 `scripts/blake3_pure.py`에 포함되어 있어 `b3sum` 같은 추가 패키지가 필요 없습니다.
+
+직접 실행하려면:
 
 ```bash
-CLOUDFLARE_PAGES_PROJECT=my-project ./deploy
+python scripts/build_static.py
+python scripts/deploy_pages.py
+```
+
+배포 주소는 보통 `https://porfoilo.pages.dev`입니다. 프로젝트 이름이나 브랜치를 바꾸려면:
+
+```bash
+CLOUDFLARE_PAGES_PROJECT=my-project CLOUDFLARE_PAGES_BRANCH=main ./deploy
+```
+
+또는:
+
+```bash
+python scripts/deploy_pages.py --project my-project --branch main
 ```
 
 ### 모바일 Termux에서 빌드하고 외부 접속하는 경우

@@ -3,9 +3,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-PROJECT="${CLOUDFLARE_PAGES_PROJECT:-porfoilo}"
-BRANCH="${CLOUDFLARE_PAGES_BRANCH:-main}"
-
 if [[ -f ".venv/bin/activate" ]]; then
   # Termux / Linux virtual environment
   # shellcheck disable=SC1091
@@ -27,15 +24,5 @@ fi
 echo "Building static site..."
 python scripts/build_static.py
 
-echo "Deploying dist/ to Cloudflare Pages (project: ${PROJECT}, branch: ${BRANCH})..."
-if command -v wrangler >/dev/null 2>&1; then
-  wrangler pages deploy dist \
-    --project-name="${PROJECT}" \
-    --branch="${BRANCH}" \
-    --commit-dirty=true
-else
-  npx --yes wrangler@latest pages deploy dist \
-    --project-name="${PROJECT}" \
-    --branch="${BRANCH}" \
-    --commit-dirty=true
-fi
+echo "Uploading dist/ to Cloudflare Pages (no Node/Wrangler required)..."
+python scripts/deploy_pages.py "$@"
