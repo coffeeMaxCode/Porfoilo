@@ -122,22 +122,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .tab-nav { display: flex; align-items: center; gap: 24px; height: 64px; }
 
-.brand {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 10px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-control);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-.brand span { color: var(--subtle); }
-
 .tab-list {
   display: flex;
   flex: 1;
@@ -339,16 +323,6 @@ html[data-theme='dark'] .icon-moon { display: block; }
 .section-head { position: relative; max-width: 680px; margin-bottom: 40px; }
 .section-head h2 { font-size: var(--text-title); }
 .section-lead { margin: 10px 0 0; color: var(--subtle); font-family: var(--font-mono); font-size: var(--text-caption); }
-.section-head[data-section]::after {
-  content: attr(data-section);
-  position: absolute;
-  top: 2px;
-  right: 0;
-  color: var(--subtle);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
 
 .panel { padding: 24px; border: 1px solid var(--rule); border-radius: var(--radius-surface); background: var(--paper); }
 .panel-title { margin: 0 0 18px; font-size: var(--text-title); }
@@ -607,7 +581,6 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
 @media (max-width: 640px) {
   .container { width: min(100% - 32px, var(--container-page)); }
   .tab-nav { height: 62px; gap: 12px; }
-  .brand { min-width: 36px; height: 36px; font-size: 13px; }
   .tab { padding: 7px 11px; font-size: 11px; }
   .tab-list { margin-right: -16px; padding-right: 16px; }
   .hero { padding-top: 64px; }
