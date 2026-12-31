@@ -3,7 +3,6 @@ document.documentElement.classList.add('js-ready');
 // 다크 / 라이트 테마 (선택은 localStorage에 저장)
 const themeToggle = document.getElementById('themeToggle');
 const themeColor = document.getElementById('themeColor');
-const themeStatus = document.getElementById('themeStatus');
 
 function syncTheme() {
   const isLight = document.documentElement.dataset.theme !== 'dark';
@@ -13,7 +12,6 @@ function syncTheme() {
     themeToggle.setAttribute('title', label);
   }
   if (themeColor) themeColor.setAttribute('content', isLight ? '#ffffff' : '#141517');
-  if (themeStatus) themeStatus.textContent = isLight ? 'LIGHT' : 'DARK';
 }
 syncTheme();
 
@@ -74,7 +72,6 @@ if (copyEmail) {
 
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-const railItems = Array.from(document.querySelectorAll('.rail-item'));
 const toTop = document.getElementById('toTop');
 const validIds = tabs.map((tab) => tab.dataset.tab);
 
@@ -101,7 +98,6 @@ function activateTab(id, { updateHash = false, scroll = true } = {}) {
   });
 
   document.documentElement.dataset.activeTab = id;
-  railItems.forEach((item) => item.classList.toggle('is-active', item.dataset.rail === id));
 
   if (updateHash && window.location.hash !== `#${id}`) {
     window.history.pushState(null, '', `#${id}`);
@@ -162,7 +158,6 @@ window.addEventListener('popstate', () => {
 });
 const initial = panelFor(window.location.hash) || 'home';
 document.documentElement.dataset.activeTab = initial;
-railItems.forEach((item) => item.classList.toggle('is-active', item.dataset.rail === initial));
 if (initial !== 'home') activateTab(initial, { scroll: false });
 
 // 스크롤 상태 (맨 위로 버튼)

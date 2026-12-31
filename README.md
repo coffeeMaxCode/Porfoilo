@@ -1,41 +1,46 @@
 # portfolio
 
-김현태의 이력서형 포트폴리오 사이트입니다. **FastAPI + Jinja2**로 화면을 서버 렌더링하고, 콘텐츠는 `data/*.json`에서 읽습니다. DB는 아직 사용하지 않으며, 추후 `app.py`의 `load_content()`만 교체하면 됩니다.
+김현태의 이력서형 포트폴리오 사이트입니다. `data/*.json`과 `templates/`(Jinja2)를 정적 HTML(`dist/`)로 빌드해 서빙합니다. 운영 서버는 Python 앱 없이 정적 파일만 서빙하므로 로컬 미리보기·자체 서버·Cloudflare Pages 모두 동일한 결과물을 사용합니다.
 
-## 실행
+## 실행 (로컬 미리보기)
 
 ```bash
 python -m venv .venv
 # Windows
 .venv\Scripts\activate
-# macOS / Linux
+# macOS / Linux / Termux
 source .venv/bin/activate
 
 pip install -r requirements.txt
 python app.py
 ```
 
-→ <>
+→ <http://127.0.0.1:8000>
 
-설치 후에는 `python app.py` 대신 `start`로도 실행할 수 있습니다. `start`는 `python app.py`를 실행합니다.
+`python app.py`는 시작 시 `dist/`를 새로 빌드한 뒤 `http://127.0.0.1:8000`에서 정적 파일만 서빙합니다(표준 라이브러리만 사용, 종료는 `Ctrl+C`).
+
+설치 후에는 `python app.py` 대신 `start` 스크립트로도 실행할 수 있습니다. 모두 같은 `python app.py`를 호출합니다.
 
 ```powershell
-start.cmd   # Windows CMD / PowerShell
-.\start.ps1 # PowerShell
-start       # macOS / Linux
+start.cmd   # Windows CMD
+start.bat   # Windows 배치
+.\start.ps1 # Windows PowerShell
+./start     # macOS / Linux / Termux
 ```
 
-Windows 기본 `start` 명령과 충돌할 수 있으므로 `start.cmd`, `start.bat`, `.\start.ps1` 형태를 사용하세요. `start.bat`도 `start.cmd`를 호출합니다.
+Windows 기본 `start` 명령과 충돌할 수 있으므로 `start.cmd` 형태를 권장합니다.
 
 ## 구조
 
 ```
-app.py                    # 라우트 / JSON 로더 / 템플릿 렌더링
-data/*.json               # 프로필, 요약, 역량, 기업, 프로젝트, 스택, 학력·자격증, 연락처
-templates/                # Jinja2 레이아웃 + 섹션별 템플릿
-static/css/style.css      # UI Pattern Atlas 토큰을 차용한 디자인 스타일
-static/js/main.js         # 탭 전환, 테마 토글, 필터, 스크롤 애니메이션
-static/img/               # 프로필/파비콘 이미지
+app.py                     # 로컬 미리보기 서버 (dist/ 빌드 후 정적 서빙)
+scripts/build_static.py    # data/*.json 로드 + Jinja2 렌더링 → dist/ 생성
+data/*.json                # 프로필, 탐색 탭, 요약, 역량, 기업, 프로젝트, 스택, 학력·자격증, 연락처
+templates/                 # Jinja2 레이아웃 + 섹션별 템플릿
+static/css/style.css       # 디자인 스타일 (UI Pattern Atlas 토큰 참조)
+static/js/main.js          # 탭 전환, 테마 토글, 프로젝트 필터, 스크롤 애니메이션
+static/img/                # 프로필/파비콘 이미지
+dist/                      # 빌드 산출물 (gitignore 대상, 모든 배포 환경 공통 서빙 대상)
 ```
 
 ## 화면 섹션
@@ -49,28 +54,79 @@ static/img/               # 프로필/파비콘 이미지
 5. 학력·자격 — 학력 · 자격증 · 교육 · 어학
 6. 연락처
 
-## 엔드포인트
-
-| 경로 | 설명 |
-| --- | --- |
-| `GET /` | 이력서 전체 페이지 |
-| `GET /api/projects?category=manage` | 프로젝트 JSON (`*`, `manage`, `front-end`, `back-end`) |
-| `GET /health` | 상태 확인 |
-
-> `dist/` 정적 배포에는 `/api/projects`, `/health`가 포함되지 않습니다. 현재 프론트엔드에서 해당 API를 호출하지 않으므로 정적 사이트 동작에는 영향이 없습니다.
-
-## 정적 빌드 / Cloudflare Pages 배포
-
-FastAPI는 로컬 미리보기용으로 유지하고, 배포용 HTML은 `dist/`에 정적으로 생성합니다.
+## 정적 빌드
 
 ```bash
 python scripts/build_static.py
-python -m http.server 8000 --directory dist
 ```
 
-→ <>
+- `dist/index.html`: 탭·프로젝트 등 모든 데이터가 이미 렌더링된 HTML
+- `dist/static/`: `static/` 복사본
+- `dist/_headers`: Cloudflare Pages용 캐시/보안 헤더 (다른 정적 서버에서는 무시됨)
 
-`dist/`는 Git에 커밋하지 않습니다.
+빌드만 한 뒤 다른 정적 서버로 띄워볼 수도 있습니다.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+→ <http://127.0.0.1:8000>
+
+`dist/`는 Git에 커밋하지 않습니다. 서버에서 배포할 때는 `git pull` 후 `python scripts/build_static.py`를 실행해 다시 생성합니다.
+
+## 자체 서버 배포 (포트 18080 / Caddy)
+
+외부 주소 `http://180.70.69.112:18080/`은 공유기 포트포워딩을 거쳐 Termux 기기의 Caddy로 들어옵니다. **별도의 파이썬 렌더링 서버를 두지 말고 Caddy가 `dist/`를 직접 서빙하는 방식**을 권장합니다. (예전에 `templates/`를 직접 렌더링하던 커스텀 파이썬 서버는 `nav_items` 등 변수명 불일치로 탭이 비는 문제가 있어 제거 대상입니다.)
+
+### 방법 A (권장): Caddy가 `dist/` 직접 서빙 — 파이썬 서버 프로세스 불필요
+
+1. Termux에서 코드를 받고 빌드합니다.
+
+   ```bash
+   cd ~/Porfoilo
+   git pull
+   # .venv를 쓰는 경우: source .venv/bin/activate
+   python scripts/build_static.py
+   ```
+
+2. 기존에 `~/Porfoilo`를 서빙하던 커스텀 파이썬 서버 프로세스를 종료하고 자동 실행 항목도 제거합니다.
+
+   ```bash
+   ps -ef | grep python        # 포트폴리오용 서버 PID 확인 후 kill <PID>
+   ls ~/.termux/boot/ 2>/dev/null  # 해당 서버를 자동 시작하는 스크립트가 있으면 내용 수정/삭제
+   ```
+
+3. Caddy 설정 파일(`ps -ef | grep caddy`로 `--config` 경로 확인, 보통 `~/Caddyfile`)에서 `18080` 사이트 블록의 `reverse_proxy ...`를 아래처럼 바꿉니다. 경로는 실제 `Porfoilo` 위치에 맞춥니다.
+
+   ```caddyfile
+   :18080 {
+       root * /data/data/com.termux/files/home/Porfoilo/dist
+       file_server
+       encode gzip
+   }
+   ```
+
+4. Caddy를 리로드합니다.
+
+   ```bash
+   caddy reload --config ~/Caddyfile
+   ```
+
+### 방법 B: Caddy `reverse_proxy` 유지 + 파이썬 정적 서버
+
+Caddy 설정을 최소한만 바꾸고 싶다면 기존 커스텀 서버를 끄고 정적 서버만 띄웁니다.
+
+```bash
+cd ~/Porfoilo
+python scripts/build_static.py
+python -m http.server 8000 --bind 127.0.0.1 --directory ~/Porfoilo/dist
+```
+
+Caddy의 해당 사이트 블록에서 `reverse_proxy 127.0.0.1:<기존 파이썬 포트>`를 `reverse_proxy 127.0.0.1:8000`으로 맞춘 뒤 Caddy를 리로드합니다. 방법 A와 달리 이 파이썬 프로세스를 계속 켜 두어야 합니다.
+
+## Cloudflare Pages 배포
+
+정적 배포용 HTML은 로컬 자체 서버와 동일하게 `dist/`를 사용합니다.
 
 ### Cloudflare Pages 준비 (최초 1회)
 
@@ -96,8 +152,6 @@ echo 'export CLOUDFLARE_ACCOUNT_ID="계정_ID"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-프로젝트는 `deploy` 실행 시 자동으로 생성됩니다. 이미 `porfoilo` 프로젝트가 있으면 그대로 사용하고, production branch도 `main`으로 맞춥니다.
-
 토큰은 저장소에 커밋하지 마세요.
 
 ### 배포
@@ -115,13 +169,6 @@ source .venv/bin/activate
 
 을 처리합니다. BLAKE3 해시도 `scripts/blake3_pure.py`에 포함되어 있어 `b3sum` 같은 추가 패키지가 필요 없습니다.
 
-직접 실행하려면:
-
-```bash
-python scripts/build_static.py
-python scripts/deploy_pages.py
-```
-
 배포 주소는 보통 `https://porfoilo.pages.dev`입니다. 프로젝트 이름이나 브랜치를 바꾸려면:
 
 ```bash
@@ -134,22 +181,17 @@ CLOUDFLARE_PAGES_PROJECT=my-project CLOUDFLARE_PAGES_BRANCH=main ./deploy
 python scripts/deploy_pages.py --project my-project --branch main
 ```
 
-### 모바일 Termux에서 빌드하고 외부 접속하는 경우
-
-- Termux: 소스 수정, `python scripts/build_static.py`, `./deploy`
-- Cloudflare Pages: 외부 사용자에게 CDN으로 제공
-- Termux의 FastAPI/uvicorn 서버: 외부 공개용으로 계속 켜 둘 필요 없음
-
-GitHub Actions는 사용하지 않습니다. 폰에서 직접 업로드합니다.
-
 ## 내용 수정
 
+`data/*.json`을 수정한 뒤 다시 빌드하면 반영됩니다 (`python app.py`로 미리보기 중이면 서버를 재시작하거나 `python scripts/build_static.py` 실행).
+
+- 상단 탭(메뉴): `data/navigation.json` (`label`, `href` — `href`의 `#xxx`와 섹션 `id` 일치)
 - 프로젝트/필터: `data/portfolio.json` (`company` 값으로 기업별 그룹화)
 - 기업 정보: `data/companies.json`
 - 전문성 요약: `data/summary.json`
 - 핵심 역량: `data/competencies.json`
 - 기술 스택: `data/stacks.json`
 - 학력·자격증: `data/education.json`, `data/certifications.json`
-- 연락처: `data/contact.json` (`badaht92@gmail.com`, `010-7129-3555`)
+- 연락처: `data/contact.json` (`bada0105@naver.com`, `010-7129-3555`)
 
-> 화면 스타일은 [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/)의 토큰(팔레트 · 타이포그래피 · 라디우스 · 룰)을 참조했습니다. 기존 Vue/TypeScript 소스와 Node 빌드 설정은 제거했습니다.
+> 화면 스타일은 [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/)의 토큰(팔레트 · 타이포그래피 · 룰)을 참조했습니다. 기존 Vue/TypeScript 소스와 Node 빌드 설정은 제거했습니다.

@@ -61,31 +61,14 @@
           </svg>
         </button>
       </div>
-
-      <div class="status-line" aria-hidden="true">
-        <span><i class="status-dot"></i> SYSTEM READY</span>
-        <span>SUWON, KR · <span id="themeStatus">LIGHT</span> MODE</span>
-        <span>← → NAV</span>
-      </div>
     </header>
-
-    <nav class="index-rail" aria-label="섹션 인덱스">
-      {% set rail_codes = {'home': 'INTRO', 'about': 'PROFILE', 'work': 'WORK', 'skills': 'STACK', 'credentials': 'CRED', 'contact': 'CONTACT'} %}
-      <span class="rail-caption">INDEX</span>
-      {% for item in nav_items %}
-      <a class="rail-item" href="{{ item.href }}" data-rail="{{ item.href[1:] }}">
-        <span class="rail-no">{{ '%02d'|format(loop.index0) }}</span>
-        <span class="rail-code">{{ rail_codes[item.href[1:]] }}</span>
-      </a>
-      {% endfor %}
-    </nav>
 
     <main>{% block content %}{% endblock %}</main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>{{ contact.rights }}</span>
-        <span>UI PATTERN ATLAS STYLE · FASTAPI + JINJA2</span>
+        <span>UI PATTERN ATLAS STYLE · STATIC SITE</span>
       </div>
     </footer>
 

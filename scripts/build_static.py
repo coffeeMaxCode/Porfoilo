@@ -1,35 +1,72 @@
-"""Render the FastAPI/Jinja portfolio into a static ``dist/`` directory.
+"""data/*.json과 templates/를 렌더링해 정적 사이트(dist/)를 생성한다.
 
 Usage:
     python scripts/build_static.py
 
-The FastAPI app stays available for local preview, while Cloudflare Pages can
-serve the generated ``dist/`` output without running Python on the server.
+로컬 미리보기(app.py), 자체 서버(Caddy 등), Cloudflare Pages 모두 같은 dist/ 결과물을 서빙한다.
 """
 
 from __future__ import annotations
 
+import json
 import shutil
-import sys
 from pathlib import Path
+from typing import Any
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
 DIST = ROOT / "dist"
 
-# Allow ``python scripts/build_static.py`` to import the project root module.
-sys.path.insert(0, str(ROOT))
 
-from app import CONTENT, templates  # noqa: E402
+def _load_json(filename: str) -> Any:
+    """data 폴더의 JSON 파일을 UTF-8로 읽어 반환한다."""
+    with (DATA_DIR / filename).open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _count_for(projects: list[dict[str, Any]], value: str) -> int:
+    """카테고리 값에 해당하는 프로젝트 수."""
+    if value == "*":
+        return len(projects)
+    return sum(value in project["categories"] for project in projects)
+
+
+def load_content() -> dict[str, Any]:
+    """템플릿에 전달할 콘텐츠를 data/*.json에서 읽어 만든다."""
+    portfolio = _load_json("portfolio.json")
+    projects = portfolio["projects"]
+    filters = portfolio["filters"]
+    return {
+        "profile": _load_json("profile.json"),
+        "nav_items": _load_json("navigation.json"),
+        "summary": _load_json("summary.json"),
+        "competencies": _load_json("competencies.json"),
+        "companies": _load_json("companies.json"),
+        "stacks": _load_json("stacks.json"),
+        "education": _load_json("education.json"),
+        "certifications": _load_json("certifications.json"),
+        "contact": _load_json("contact.json"),
+        "projects": projects,
+        "filters": filters,
+        "counts": {item["value"]: _count_for(projects, item["value"]) for item in filters},
+    }
 
 
 def build() -> None:
-    """Render index.html and copy the static assets into dist/."""
+    """index.html을 렌더링하고 정적 에셋을 dist/에 복사한다."""
+    env = Environment(
+        loader=FileSystemLoader(ROOT / "templates"),
+        autoescape=select_autoescape(("html", "xml")),
+    )
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
 
-    html = templates.env.get_template("index.html").render(**CONTENT)
-    (DIST / "index.html").write_text(html, encoding="utf-8")
+    html = env.get_template("index.html").render(**load_content())
+    (DIST / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
     shutil.copytree(ROOT / "static", DIST / "static")
 
@@ -44,6 +81,7 @@ def build() -> None:
         "  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     index_size = (DIST / "index.html").stat().st_size
