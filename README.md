@@ -15,7 +15,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-→ <http://127.0.0.1:8000>
+→ <>
 
 설치 후에는 `python app.py` 대신 `start`로도 실행할 수 있습니다. `start`는 `python app.py`를 실행합니다.
 
@@ -68,7 +68,7 @@ python scripts/build_static.py
 python -m http.server 8000 --directory dist
 ```
 
-→ <http://127.0.0.1:8000>
+→ <>
 
 `dist/`는 Git에 커밋하지 않습니다.
 
